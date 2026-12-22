@@ -1,8 +1,5 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
-const projectTrack = document.querySelector("#project-track");
-const prevButton = document.querySelector(".project-prev");
-const nextButton = document.querySelector(".project-next");
 const year = document.querySelector("#year");
 
 if (year) {
@@ -25,37 +22,28 @@ if (menuToggle && navLinks) {
   });
 }
 
-function scrollProjects(direction) {
-  if (!projectTrack) return;
+const projectShell = document.querySelector(".project-shell");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const firstCard = projectTrack.querySelector(".project-card");
-  const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 260;
-  const gap = 20;
-
-  projectTrack.scrollBy({
-    left: direction * (cardWidth + gap),
-    behavior: "smooth"
+if (projectShell && !reducedMotion && "IntersectionObserver" in window) {
+  projectShell.querySelectorAll(":scope > * > *").forEach((card, index) => {
+    card.style.setProperty("--i", index);
   });
+  projectShell.classList.add("is-waiting");
+
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    projectShell.classList.replace("is-waiting", "is-revealed");
+    observer.disconnect();
+  }, { threshold: 0.15 });
+  observer.observe(projectShell);
 }
 
-if (prevButton) {
-  prevButton.addEventListener("click", () => scrollProjects(-1));
-}
-
-if (nextButton) {
-  nextButton.addEventListener("click", () => scrollProjects(1));
-}
-
-document.addEventListener("keydown", (event) => {
-  if (!projectTrack || document.activeElement !== projectTrack) return;
-
-  if (event.key === "ArrowRight") {
-    event.preventDefault();
-    scrollProjects(1);
-  }
-
-  if (event.key === "ArrowLeft") {
-    event.preventDefault();
-    scrollProjects(-1);
-  }
+// Soft light that follows the pointer across a project photo.
+document.querySelectorAll(".project-card").forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${event.clientX - box.left}px`);
+    card.style.setProperty("--my", `${event.clientY - box.top}px`);
+  });
 });
