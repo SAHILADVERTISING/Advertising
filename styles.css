@@ -843,6 +843,17 @@ h2 {
   box-shadow: 0 12px 28px rgba(16, 17, 20, 0.07);
 }
 
+/* Each logo is shown whole on its own background colour. */
+.client-logos .client-logo {
+  background: var(--logo-bg, var(--white));
+}
+
+.client-logo img {
+  width: 78%;
+  height: 46px;
+  object-fit: contain;
+}
+
 .quote-panel {
   grid-column: 4;
   padding: 34px;
@@ -1113,12 +1124,16 @@ h2 {
   }
 
   .clients {
-    grid-template-columns: minmax(28px, 1fr) minmax(0, 280px) minmax(0, 1fr) minmax(28px, 1fr);
+    grid-template-columns: 1px minmax(0, 260px) minmax(0, 1fr) 1px;
   }
 
   .client-logos {
     grid-column: 3;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .client-logos span {
+    font-size: 15px;
   }
 
   .quote-panel {
@@ -1381,7 +1396,17 @@ h2 {
   }
 
   .client-logos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .client-logos span {
+    min-height: 64px;
+    font-size: 15px;
+  }
+
+  .client-logo img {
+    height: 38px;
   }
 
   .quote-panel {
@@ -1436,9 +1461,5 @@ h2 {
 
   .hero-actions .button {
     width: 100%;
-  }
-
-  .client-logos {
-    grid-template-columns: 1fr;
   }
 }
